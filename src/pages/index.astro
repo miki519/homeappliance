@@ -1,0 +1,183 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="首頁">
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[88vh] flex items-center grid-bg overflow-hidden">
+    <div class="absolute top-20 right-16 w-72 h-72 bg-blue-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 py-20 w-full">
+      <div class="max-w-2xl">
+        <span class="section-line fade-up fade-up-1"></span>
+        <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-4 fade-up fade-up-1">Professional Home Appliance</p>
+        <h1 class="font-serif-tc text-5xl md:text-6xl lg:text-7xl font-light text-[#0F1F3D] leading-tight mb-6 fade-up fade-up-2">
+          專業家電<br />
+          <span class="font-semibold">打造理想生活</span>
+        </h1>
+        <p class="text-gray-500 text-lg leading-relaxed mb-10 max-w-lg fade-up fade-up-3">
+          提供家電銷售、安裝、維修一站式服務，讓您的家居更智慧、更舒適、更節能。
+        </p>
+        <div class="flex flex-wrap gap-4 fade-up fade-up-4">
+          <a href="/products" class="btn-primary">瀏覽產品</a>
+          <a href="/contact" class="btn-outline">立即諮詢</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="absolute bottom-0 left-0 right-0 border-t border-gray-100 bg-white/80 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-6 py-4 grid grid-cols-3 gap-6 text-center">
+        {[
+          { num: '15+', label: '年專業經驗' },
+          { num: '3,000+', label: '服務客戶' },
+          { num: '99%', label: '客戶滿意度' },
+        ].map(stat => (
+          <div>
+            <div class="font-serif-tc text-2xl font-semibold text-[#0F1F3D]">{stat.num}</div>
+            <div class="text-xs text-gray-400 mt-0.5">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview -->
+  <section class="max-w-7xl mx-auto px-6 py-24">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
+      <div>
+        <span class="section-line"></span>
+        <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D]">我們的服務</h2>
+      </div>
+      <a href="/services" class="text-sm text-[#1D4ED8] hover:underline">查看所有服務 →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {[
+        {
+          icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+          title: '安裝服務',
+          desc: '專業技師到府安裝，確保每台設備正確運作，提供完整設置說明。',
+        },
+        {
+          icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>`,
+          title: '維修保養',
+          desc: '快速響應維修服務，原廠零件保固，延長家電使用壽命。',
+        },
+        {
+          icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>`,
+          title: '專業諮詢',
+          desc: '根據空間與需求提供最適合的家電建議，協助您做出最佳選擇。',
+        },
+      ].map(s => (
+        <div class="bg-white border border-gray-100 p-8 card-hover group">
+          <div class="text-[#1D4ED8] mb-5 group-hover:scale-110 transition-transform inline-block" set:html={s.icon} />
+          <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mb-3">{s.title}</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="bg-[#F8F7F5] py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
+        <div>
+          <span class="section-line"></span>
+          <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D]">精選產品</h2>
+        </div>
+        <a href="/products" class="text-sm text-[#1D4ED8] hover:underline">查看全部產品 →</a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[
+          { name: '智慧空調', category: '冷暖設備', tag: '熱銷' },
+          { name: '滾筒洗衣機', category: '洗衣設備', tag: '新品' },
+          { name: '變頻冰箱', category: '廚房電器', tag: '' },
+          { name: '除濕機', category: '空氣品質', tag: '特惠' },
+        ].map(p => (
+          <div class="bg-white group cursor-pointer card-hover border border-gray-100">
+            <div class="aspect-square bg-gray-50 relative overflow-hidden flex items-center justify-center">
+              <div class="w-16 h-16 bg-gray-200/60 rounded-full flex items-center justify-center">
+                <svg width="32" height="32" fill="none" stroke="#9CA3AF" stroke-width="1.2" viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
+                </svg>
+              </div>
+              {p.tag && (
+                <span class="absolute top-3 left-3 text-xs bg-[#0F1F3D] text-white px-2 py-0.5">{p.tag}</span>
+              )}
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-400 mb-1">{p.category}</p>
+              <h3 class="text-sm font-medium text-[#0F1F3D]">{p.name}</h3>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="max-w-7xl mx-auto px-6 py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <span class="section-line"></span>
+        <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D] mb-6">為什麼選擇我們</h2>
+        <p class="text-gray-500 leading-relaxed mb-8">
+          我們深耕家電服務產業超過15年，累積豐富的專業知識與服務經驗，是您最值得信賴的家電夥伴。
+        </p>
+        <ul class="space-y-4">
+          {[
+            '原廠授權經銷商，保證正品',
+            '48小時快速維修響應',
+            '動物友善配方清潔保養',
+            '同業調撥與大量採購優惠',
+          ].map(item => (
+            <li class="flex items-center gap-3 text-sm text-gray-600">
+              <span class="w-5 h-5 bg-[#0F1F3D] rounded-full flex items-center justify-center shrink-0">
+                <svg width="10" height="10" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 12 12">
+                  <path d="M2 6l3 3 5-5"/>
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a href="/services" class="btn-primary mt-8 inline-block">了解更多</a>
+      </div>
+
+      <div class="relative">
+        <div class="bg-[#0F1F3D] p-10 text-white">
+          <div class="grid grid-cols-2 gap-8">
+            {[
+              { num: '15+', label: '年專業經驗' },
+              { num: '50+', label: '合作品牌' },
+              { num: '3,000+', label: '服務客戶' },
+              { num: '24h', label: '緊急維修' },
+            ].map(s => (
+              <div class="border-l-2 border-white/20 pl-4">
+                <div class="font-serif-tc text-3xl font-light text-white">{s.num}</div>
+                <div class="text-xs text-white/50 mt-1">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-full h-full border border-[#0F1F3D]/20 -z-10"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="bg-[#0F1F3D] py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-white mb-4">準備好升級您的家電了嗎？</h2>
+      <p class="text-white/60 mb-8 text-sm">立即聯絡我們，獲得專屬諮詢服務</p>
+      <a href="/contact" class="inline-block bg-white text-[#0F1F3D] px-8 py-3 text-sm font-medium hover:bg-gray-100 transition-colors">
+        立即聯絡
+      </a>
+    </div>
+  </section>
+
+</Layout>

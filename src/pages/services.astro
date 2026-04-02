@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    id: '01',
+    title: '到府安裝',
+    desc: '由專業認證技師負責安裝，涵蓋空調、洗衣機、冰箱、電熱水器等各類家電。安裝完畢提供完整操作教學，確保您立即上手。',
+    items: ['空調冷暖系統', '洗衣機/烘衣機', '冰箱/冷凍設備', '電熱水器', '電磁爐/嵌入式廚電'],
+  },
+  {
+    id: '02',
+    title: '維修保養',
+    desc: '提供快速響應的到府維修服務，使用原廠零件，確保維修品質。定期保養方案可有效延長家電壽命並降低故障率。',
+    items: ['故障診斷與維修', '定期清潔保養', '零件更換', '保固期內免費維修', '緊急24小時服務'],
+  },
+  {
+    id: '03',
+    title: '舊機回收',
+    desc: '環保回收舊型家電，符合台灣環保署廢家電回收規範，可折抵新機購買折扣。讓您的換機更划算、更環保。',
+    items: ['免費到府回收', '以舊換新折扣', '合法環保處理', '冷媒安全回收', '回收憑證提供'],
+  },
+  {
+    id: '04',
+    title: '選購諮詢',
+    desc: '根據您的空間大小、使用習慣與預算，提供最適合的家電品牌與型號建議。不推銷、只推薦最適合您的選擇。',
+    items: ['空間丈量評估', '節能等級分析', '品牌比較建議', '預算規劃諮詢', '線上/到府諮詢'],
+  },
+  {
+    id: '05',
+    title: '工程規劃',
+    desc: '針對新屋裝修、辦公室或商業空間，提供家電配置整體規劃，包含電路評估、管線配置建議及批量安裝服務。',
+    items: ['新屋家電配置', '辦公室批量安裝', '電路容量評估', '管線規劃建議', '施工後驗收'],
+  },
+  {
+    id: '06',
+    title: '延伸保固',
+    desc: '購買延伸保固方案，在原廠保固期滿後繼續享有維修保障，讓您的家電投資獲得最完整的保護。',
+    items: ['1/2/3年延伸方案', '零件+工資全包', '不限次數維修', '到府取送服務', '代用機借用'],
+  },
+];
+---
+
+<Layout title="服務">
+
+  <!-- Page Header -->
+  <section class="border-b border-gray-100 py-16 grid-bg">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-3">Services</p>
+      <h1 class="font-serif-tc text-4xl md:text-5xl font-light text-[#0F1F3D]">服務項目</h1>
+      <p class="text-gray-500 mt-4 max-w-xl">從選購建議到安裝維修，我們提供家電全生命週期的完整服務，是您居家生活最可靠的夥伴。</p>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {services.map(s => (
+        <div class="border border-gray-100 bg-white p-8 card-hover group">
+          <div class="text-3xl font-serif-tc font-light text-gray-200 mb-4 group-hover:text-[#1D4ED8]/30 transition-colors">{s.id}</div>
+          <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mb-3">{s.title}</h3>
+          <p class="text-sm text-gray-500 leading-relaxed mb-5">{s.desc}</p>
+          <ul class="space-y-1.5">
+            {s.items.map(item => (
+              <li class="flex items-center gap-2 text-xs text-gray-400">
+                <span class="w-1 h-1 bg-[#1D4ED8] rounded-full"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Process section -->
+  <section class="bg-[#F8F7F5] py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="section-line"></span>
+        <h2 class="font-serif-tc text-3xl font-light text-[#0F1F3D]">服務流程</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-0">
+        {[
+          { step: '01', title: '線上/電話預約', desc: '填寫預約表單或來電，說明需求與時間。' },
+          { step: '02', title: '確認與報價', desc: '專人聯繫確認細節，提供透明報價。' },
+          { step: '03', title: '技師到府服務', desc: '準時到達，專業執行安裝或維修。' },
+          { step: '04', title: '驗收與回饋', desc: '完工確認，提供售後保障，邀請評分。' },
+        ].map((p, i) => (
+          <div class="relative bg-white border-t-2 border-[#0F1F3D] p-7 md:border-t-0 md:border-l-2 first:border-l-2">
+            <div class="font-serif-tc text-4xl font-light text-gray-100 mb-3">{p.step}</div>
+            <h4 class="text-sm font-semibold text-[#0F1F3D] mb-2">{p.title}</h4>
+            <p class="text-xs text-gray-500 leading-relaxed">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-7xl mx-auto px-6 py-20 text-center">
+    <h2 class="font-serif-tc text-2xl font-light text-[#0F1F3D] mb-4">需要幫助？立即預約服務</h2>
+    <p class="text-sm text-gray-500 mb-8">我們的服務人員將在24小時內與您聯繫</p>
+    <a href="/contact" class="btn-primary">預約服務</a>
+  </section>
+
+</Layout>
