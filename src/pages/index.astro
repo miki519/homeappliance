@@ -5,18 +5,18 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="首頁">
 
   <!-- Hero Section -->
-  <section class="relative min-h-[88vh] flex items-center grid-bg overflow-hidden">
+  <section class="relative min-h-[75vh] flex items-center grid-bg overflow-hidden">
     <div class="absolute top-20 right-16 w-72 h-72 bg-blue-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-6 py-20 w-full">
+    <div class="max-w-7xl mx-auto px-6 py-12 w-full">
       <div class="max-w-2xl">
         <span class="section-line fade-up fade-up-1"></span>
-        <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-4 fade-up fade-up-1">HITACHI Authorized Dealer · 三重在地30年</p>
-        <h1 class="font-serif-tc text-5xl md:text-6xl lg:text-7xl font-light text-[#0F1F3D] leading-tight mb-6 fade-up fade-up-2">
+        <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-3 fade-up fade-up-1">HITACHI Authorized Dealer · 三重在地30年</p>
+        <h1 class="font-serif-tc text-5xl md:text-6xl lg:text-7xl font-light text-[#0F1F3D] leading-tight mb-4 fade-up fade-up-2">
           日立家電<br />
           <span class="font-semibold">三重首選專家</span>
         </h1>
-        <p class="text-gray-500 text-lg leading-relaxed mb-10 max-w-lg fade-up fade-up-3">
+        <p class="text-gray-500 text-lg leading-relaxed mb-7 max-w-lg fade-up fade-up-3">
           大台北日昇家電，新北三重日立授權經銷商，提供冷氣、家電銷售、安裝、維修一站式服務，每天 10:00–23:00 全年服務不打烊。
         </p>
         <div class="flex flex-wrap gap-4 fade-up fade-up-4">
@@ -28,7 +28,7 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- Stats bar -->
     <div class="absolute bottom-0 left-0 right-0 border-t border-gray-100 bg-white/80 backdrop-blur-sm">
-      <div class="max-w-7xl mx-auto px-6 py-4 grid grid-cols-3 gap-6 text-center">
+      <div class="max-w-7xl mx-auto px-6 py-3 grid grid-cols-3 gap-6 text-center">
         {[
           { num: '30+', label: '年在地經驗' },
           { num: '3,000+', label: '服務客戶' },
@@ -44,8 +44,8 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Services Overview -->
-  <section class="max-w-7xl mx-auto px-6 py-24">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
+  <section class="max-w-7xl mx-auto px-6 py-14">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-8 gap-3">
       <div>
         <span class="section-line"></span>
         <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D]">我們的服務</h2>
@@ -53,7 +53,7 @@ import Layout from '../layouts/Layout.astro';
       <a href="/services" class="text-sm text-[#1D4ED8] hover:underline">查看所有服務 →</a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       {[
         {
           icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
@@ -71,9 +71,9 @@ import Layout from '../layouts/Layout.astro';
           desc: '依空間大小、使用習慣與預算，推薦最適合的日立機型，不推銷、只推薦最合適的選擇。',
         },
       ].map(s => (
-        <div class="bg-white border border-gray-100 p-8 card-hover group">
-          <div class="text-[#1D4ED8] mb-5 group-hover:scale-110 transition-transform inline-block" set:html={s.icon} />
-          <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mb-3">{s.title}</h3>
+        <div class="bg-white border border-gray-100 p-6 card-hover group">
+          <div class="text-[#1D4ED8] mb-4 group-hover:scale-110 transition-transform inline-block" set:html={s.icon} />
+          <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mb-2">{s.title}</h3>
           <p class="text-sm text-gray-500 leading-relaxed">{s.desc}</p>
         </div>
       ))}
@@ -81,9 +81,9 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Featured Products -->
-  <section class="bg-[#F8F7F5] py-24">
+  <section class="bg-[#F8F7F5] py-14">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-8 gap-3">
         <div>
           <span class="section-line"></span>
           <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D]">日立精選產品</h2>
@@ -109,7 +109,7 @@ import Layout from '../layouts/Layout.astro';
                 <span class="absolute top-3 left-3 text-xs bg-[#0F1F3D] text-white px-2 py-0.5">{p.tag}</span>
               )}
             </div>
-            <div class="p-4">
+            <div class="p-3">
               <p class="text-xs text-gray-400 mb-1">{p.category}</p>
               <h3 class="text-sm font-medium text-[#0F1F3D]">{p.name}</h3>
             </div>
@@ -120,15 +120,15 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Why Choose Us -->
-  <section class="max-w-7xl mx-auto px-6 py-24">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+  <section class="max-w-7xl mx-auto px-6 py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
       <div>
         <span class="section-line"></span>
-        <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D] mb-6">為什麼選擇日昇</h2>
-        <p class="text-gray-500 leading-relaxed mb-8">
+        <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D] mb-4">為什麼選擇日昇</h2>
+        <p class="text-gray-500 leading-relaxed mb-6">
           大台北日昇家電深耕新北三重超過 30 年，是日立品牌在地授權經銷商，累積豐富安裝維修經驗，是三重、新北居民最信賴的家電夥伴。
         </p>
-        <ul class="space-y-4">
+        <ul class="space-y-3">
           {[
             '日立品牌授權經銷，台灣原廠認證保證正品',
             '三重在地深耕 30 年，口碑相傳',
@@ -146,12 +146,12 @@ import Layout from '../layouts/Layout.astro';
             </li>
           ))}
         </ul>
-        <a href="/services" class="btn-primary mt-8 inline-block">了解更多</a>
+        <a href="/services" class="btn-primary mt-6 inline-block">了解更多</a>
       </div>
 
       <div class="relative">
-        <div class="bg-[#0F1F3D] p-10 text-white">
-          <div class="grid grid-cols-2 gap-8">
+        <div class="bg-[#0F1F3D] p-8 text-white">
+          <div class="grid grid-cols-2 gap-6">
             {[
               { num: '30+', label: '年在地經驗' },
               { num: '日立', label: '品牌授權經銷' },
@@ -171,10 +171,10 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- CTA Banner -->
-  <section class="bg-[#0F1F3D] py-16">
+  <section class="bg-[#0F1F3D] py-10">
     <div class="max-w-7xl mx-auto px-6 text-center">
-      <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-white mb-4">想換台新冷氣或維修家電？</h2>
-      <p class="text-white/60 mb-8 text-sm">歡迎來電或加 LINE，我們每天 10:00–23:00 都在</p>
+      <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-white mb-3">想換台新冷氣或維修家電？</h2>
+      <p class="text-white/60 mb-6 text-sm">歡迎來電或加 LINE，我們每天 10:00–23:00 都在</p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="tel:0229743016" class="inline-block bg-white text-[#0F1F3D] px-8 py-3 text-sm font-medium hover:bg-gray-100 transition-colors">
           (02) 2974-3016

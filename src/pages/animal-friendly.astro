@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="動物友善" description="大台北日昇家電提供動物友善的家電清潔保養服務，無毒材料、低噪音推薦機種，讓毛孩也住得舒適安全。">
 
   <!-- Page Header -->
-  <section class="border-b border-gray-100 py-16 grid-bg">
+  <section class="border-b border-gray-100 py-10 grid-bg">
     <div class="max-w-7xl mx-auto px-6">
       <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-3">Animal Friendly</p>
       <h1 class="font-serif-tc text-4xl md:text-5xl font-light text-[#0F1F3D]">動物友善家電</h1>
@@ -15,7 +15,7 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- Hero Message -->
   <section class="max-w-7xl mx-auto px-6 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
       <div>
         <span class="section-line"></span>
         <h2 class="font-serif-tc text-3xl font-light text-[#0F1F3D] mb-5">
@@ -28,7 +28,7 @@ import Layout from '../layouts/Layout.astro';
           日昇家電的動物友善服務，從選品、安裝到保養，全程考量您與毛孩的共同需求。我們的清洗保養一律使用動物安全認證材料，讓家不只對人舒適，對寵物也安全。
         </p>
       </div>
-      <div class="bg-[#F8F7F5] p-10 border border-gray-100">
+      <div class="bg-[#F8F7F5] p-6 border border-gray-100">
         <div class="grid grid-cols-2 gap-6">
           {[
             { icon: '🐾', title: '無毒保養', desc: '動物安全認證清潔保養材料，貓犬皆宜' },
@@ -48,9 +48,9 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Recommended Products -->
-  <section class="bg-[#F8F7F5] py-20">
+  <section class="bg-[#F8F7F5] py-12">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="mb-12">
+      <div class="mb-7">
         <span class="section-line"></span>
         <h2 class="font-serif-tc text-3xl font-light text-[#0F1F3D]">推薦日立設備</h2>
         <p class="text-gray-500 text-sm mt-2">特別適合有毛孩的家庭</p>
@@ -77,7 +77,7 @@ import Layout from '../layouts/Layout.astro';
             note: '特別適合：長毛犬貓、掉毛季節',
           },
         ].map(p => (
-          <div class="bg-white border border-gray-100 p-7 card-hover">
+          <div class="bg-white border border-gray-100 p-5 card-hover">
             <span class="text-xs text-[#1D4ED8] tracking-wide">{p.category}</span>
             <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mt-2 mb-4">{p.title}</h3>
             <ul class="space-y-2 mb-5">
@@ -98,7 +98,7 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Tips Section -->
-  <section class="max-w-7xl mx-auto px-6 py-20">
+  <section class="max-w-7xl mx-auto px-6 py-12">
     <div class="mb-10">
       <span class="section-line"></span>
       <h2 class="font-serif-tc text-3xl font-light text-[#0F1F3D]">飼主小提醒</h2>

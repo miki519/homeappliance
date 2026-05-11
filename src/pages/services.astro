@@ -44,7 +44,7 @@ const services = [
 <Layout title="服務">
 
   <!-- Page Header -->
-  <section class="border-b border-gray-100 py-16 grid-bg">
+  <section class="border-b border-gray-100 py-10 grid-bg">
     <div class="max-w-7xl mx-auto px-6">
       <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-3">Services</p>
       <h1 class="font-serif-tc text-4xl md:text-5xl font-light text-[#0F1F3D]">服務項目</h1>
@@ -53,10 +53,10 @@ const services = [
   </section>
 
   <!-- Services Grid -->
-  <section class="max-w-7xl mx-auto px-6 py-20">
+  <section class="max-w-7xl mx-auto px-6 py-12">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {services.map(s => (
-        <div class="border border-gray-100 bg-white p-8 card-hover group">
+        <div class="border border-gray-100 bg-white p-6 card-hover group">
           <div class="text-3xl font-serif-tc font-light text-gray-200 mb-4 group-hover:text-[#1D4ED8]/30 transition-colors">{s.id}</div>
           <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mb-3">{s.title}</h3>
           <p class="text-sm text-gray-500 leading-relaxed mb-5">{s.desc}</p>
@@ -74,9 +74,9 @@ const services = [
   </section>
 
   <!-- Process section -->
-  <section class="bg-[#F8F7F5] py-20">
+  <section class="bg-[#F8F7F5] py-12">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="mb-12">
+      <div class="mb-7">
         <span class="section-line"></span>
         <h2 class="font-serif-tc text-3xl font-light text-[#0F1F3D]">服務流程</h2>
       </div>
@@ -87,7 +87,7 @@ const services = [
           { step: '03', title: '技師到府服務', desc: '準時到達，日立認證技師專業執行安裝或維修。' },
           { step: '04', title: '驗收與售後', desc: '完工確認，提供保固說明，歡迎給予評價回饋。' },
         ].map((p, i) => (
-          <div class="relative bg-white border-t-2 border-[#0F1F3D] p-7 md:border-t-0 md:border-l-2 first:border-l-2">
+          <div class="relative bg-white border-t-2 border-[#0F1F3D] p-5 md:border-t-0 md:border-l-2 first:border-l-2">
             <div class="font-serif-tc text-4xl font-light text-gray-100 mb-3">{p.step}</div>
             <h4 class="text-sm font-semibold text-[#0F1F3D] mb-2">{p.title}</h4>
             <p class="text-xs text-gray-500 leading-relaxed">{p.desc}</p>
@@ -98,7 +98,7 @@ const services = [
   </section>
 
   <!-- CTA -->
-  <section class="max-w-7xl mx-auto px-6 py-20 text-center">
+  <section class="max-w-7xl mx-auto px-6 py-12 text-center">
     <h2 class="font-serif-tc text-2xl font-light text-[#0F1F3D] mb-4">需要服務？歡迎來電或加 LINE</h2>
     <p class="text-sm text-gray-500 mb-8">每天 10:00–23:00，(02) 2974-3016 ／ LINE @529rmjnz</p>
     <a href="/contact" class="btn-primary">預約服務</a>
