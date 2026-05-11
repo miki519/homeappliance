@@ -11,13 +11,13 @@ import Layout from '../layouts/Layout.astro';
     <div class="max-w-7xl mx-auto px-6 py-20 w-full">
       <div class="max-w-2xl">
         <span class="section-line fade-up fade-up-1"></span>
-        <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-4 fade-up fade-up-1">Professional Home Appliance</p>
+        <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-4 fade-up fade-up-1">HITACHI Authorized Dealer · 三重在地30年</p>
         <h1 class="font-serif-tc text-5xl md:text-6xl lg:text-7xl font-light text-[#0F1F3D] leading-tight mb-6 fade-up fade-up-2">
-          專業家電<br />
-          <span class="font-semibold">打造理想生活</span>
+          日立家電<br />
+          <span class="font-semibold">三重首選專家</span>
         </h1>
         <p class="text-gray-500 text-lg leading-relaxed mb-10 max-w-lg fade-up fade-up-3">
-          提供家電銷售、安裝、維修一站式服務，讓您的家居更智慧、更舒適、更節能。
+          大台北日昇家電，新北三重日立授權經銷商，提供冷氣、家電銷售、安裝、維修一站式服務，每天 10:00–23:00 全年服務不打烊。
         </p>
         <div class="flex flex-wrap gap-4 fade-up fade-up-4">
           <a href="/products" class="btn-primary">瀏覽產品</a>
@@ -30,7 +30,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="absolute bottom-0 left-0 right-0 border-t border-gray-100 bg-white/80 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-6 py-4 grid grid-cols-3 gap-6 text-center">
         {[
-          { num: '15+', label: '年專業經驗' },
+          { num: '30+', label: '年在地經驗' },
           { num: '3,000+', label: '服務客戶' },
           { num: '99%', label: '客戶滿意度' },
         ].map(stat => (
@@ -57,18 +57,18 @@ import Layout from '../layouts/Layout.astro';
       {[
         {
           icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
-          title: '安裝服務',
-          desc: '專業技師到府安裝，確保每台設備正確運作，提供完整設置說明。',
+          title: '冷氣安裝',
+          desc: '日立原廠認證技師到府安裝，空調定位、配管配線一手包辦，完工教學讓您立即上手。',
         },
         {
           icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>`,
           title: '維修保養',
-          desc: '快速響應維修服務，原廠零件保固，延長家電使用壽命。',
+          desc: '快速到府維修，使用日立原廠零件，定期保養延長家電壽命、降低電費支出。',
         },
         {
           icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>`,
-          title: '專業諮詢',
-          desc: '根據空間與需求提供最適合的家電建議，協助您做出最佳選擇。',
+          title: '選購諮詢',
+          desc: '依空間大小、使用習慣與預算，推薦最適合的日立機型，不推銷、只推薦最合適的選擇。',
         },
       ].map(s => (
         <div class="bg-white border border-gray-100 p-8 card-hover group">
@@ -86,16 +86,16 @@ import Layout from '../layouts/Layout.astro';
       <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
         <div>
           <span class="section-line"></span>
-          <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D]">精選產品</h2>
+          <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D]">日立精選產品</h2>
         </div>
         <a href="/products" class="text-sm text-[#1D4ED8] hover:underline">查看全部產品 →</a>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { name: '智慧空調', category: '冷暖設備', tag: '熱銷' },
+          { name: '旗艦系列冷氣', category: '冷暖設備', tag: '熱銷' },
           { name: '滾筒洗衣機', category: '洗衣設備', tag: '新品' },
-          { name: '變頻冰箱', category: '廚房電器', tag: '' },
+          { name: '日式四門冰箱', category: '廚房電器', tag: '' },
           { name: '除濕機', category: '空氣品質', tag: '特惠' },
         ].map(p => (
           <div class="bg-white group cursor-pointer card-hover border border-gray-100">
@@ -124,16 +124,17 @@ import Layout from '../layouts/Layout.astro';
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
       <div>
         <span class="section-line"></span>
-        <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D] mb-6">為什麼選擇我們</h2>
+        <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D] mb-6">為什麼選擇日昇</h2>
         <p class="text-gray-500 leading-relaxed mb-8">
-          我們深耕家電服務產業超過15年，累積豐富的專業知識與服務經驗，是您最值得信賴的家電夥伴。
+          大台北日昇家電深耕新北三重超過 30 年，是日立品牌在地授權經銷商，累積豐富安裝維修經驗，是三重、新北居民最信賴的家電夥伴。
         </p>
         <ul class="space-y-4">
           {[
-            '原廠授權經銷商，保證正品',
-            '48小時快速維修響應',
-            '動物友善配方清潔保養',
-            '同業調撥與大量採購優惠',
+            '日立品牌授權經銷，台灣原廠認證保證正品',
+            '三重在地深耕 30 年，口碑相傳',
+            '每天 10:00–23:00，全年無休服務',
+            '動物友善配方清潔保養，毛孩家庭放心',
+            '同業調撥與大量採購，歡迎工程商洽詢',
           ].map(item => (
             <li class="flex items-center gap-3 text-sm text-gray-600">
               <span class="w-5 h-5 bg-[#0F1F3D] rounded-full flex items-center justify-center shrink-0">
@@ -152,10 +153,10 @@ import Layout from '../layouts/Layout.astro';
         <div class="bg-[#0F1F3D] p-10 text-white">
           <div class="grid grid-cols-2 gap-8">
             {[
-              { num: '15+', label: '年專業經驗' },
-              { num: '50+', label: '合作品牌' },
+              { num: '30+', label: '年在地經驗' },
+              { num: '日立', label: '品牌授權經銷' },
               { num: '3,000+', label: '服務客戶' },
-              { num: '24h', label: '緊急維修' },
+              { num: '全年', label: '無休服務' },
             ].map(s => (
               <div class="border-l-2 border-white/20 pl-4">
                 <div class="font-serif-tc text-3xl font-light text-white">{s.num}</div>
@@ -172,11 +173,16 @@ import Layout from '../layouts/Layout.astro';
   <!-- CTA Banner -->
   <section class="bg-[#0F1F3D] py-16">
     <div class="max-w-7xl mx-auto px-6 text-center">
-      <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-white mb-4">準備好升級您的家電了嗎？</h2>
-      <p class="text-white/60 mb-8 text-sm">立即聯絡我們，獲得專屬諮詢服務</p>
-      <a href="/contact" class="inline-block bg-white text-[#0F1F3D] px-8 py-3 text-sm font-medium hover:bg-gray-100 transition-colors">
-        立即聯絡
-      </a>
+      <h2 class="font-serif-tc text-3xl md:text-4xl font-light text-white mb-4">想換台新冷氣或維修家電？</h2>
+      <p class="text-white/60 mb-8 text-sm">歡迎來電或加 LINE，我們每天 10:00–23:00 都在</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="tel:0229743016" class="inline-block bg-white text-[#0F1F3D] px-8 py-3 text-sm font-medium hover:bg-gray-100 transition-colors">
+          (02) 2974-3016
+        </a>
+        <a href="/contact" class="inline-block border border-white/40 text-white px-8 py-3 text-sm font-medium hover:bg-white/10 transition-colors">
+          傳訊息給我們
+        </a>
+      </div>
     </div>
   </section>
 

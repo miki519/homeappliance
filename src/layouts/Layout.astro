@@ -8,7 +8,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = '專業家電服務，為您打造舒適生活空間' } = Astro.props;
+const { title, description = '大台北日昇家電企業社，新北三重日立授權經銷商，提供冷氣、家電銷售、安裝、維修一站式服務，在地深耕30年。' } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,7 +18,7 @@ const { title, description = '專業家電服務，為您打造舒適生活空�
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title} | 家電行</title>
+    <title>{title} | 大台北日昇家電</title>
   </head>
   <body>
     <Nav />

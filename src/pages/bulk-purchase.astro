@@ -2,14 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="大量採購/同業合作" description="工程商、室內設計師、同業歡迎洽詢批量採購、同業合作與調撥服務">
+<Layout title="大量採購/同業合作" description="大台北日昇家電提供工程商、室內設計師、同業的批量採購、合作與調撥服務，歡迎洽詢。">
 
   <!-- Page Header -->
   <section class="border-b border-gray-100 py-16 bg-[#0F1F3D]">
     <div class="max-w-7xl mx-auto px-6">
       <p class="text-xs tracking-widest text-blue-400 uppercase mb-3">B2B Partnership</p>
       <h1 class="font-serif-tc text-4xl md:text-5xl font-light text-white">大量採購 ／ 同業合作 ／ 同業調撥</h1>
-      <p class="text-white/60 mt-4 max-w-xl">我們提供完整的 B2B 合作方案，工程商、室內設計師、代理商、飯店業者歡迎洽談。</p>
+      <p class="text-white/60 mt-4 max-w-xl">大台北日昇家電提供完整的 B2B 合作方案，工程商、室內設計師、代理商、飯店業者歡迎洽談。</p>
     </div>
   </section>
 
@@ -20,20 +20,20 @@ import Layout from '../layouts/Layout.astro';
         {
           type: '大量採購',
           en: 'Bulk Purchase',
-          desc: '適合工程商、建設公司、飯店、學校、辦公大樓等需要一次性採購大量家電的單位。',
+          desc: '適合工程商、建設公司、飯店、學校、辦公大樓等需要一次性採購大量日立家電的單位。',
           benefits: [
             '數量越多折扣越大',
             '統一到貨、統一安裝',
             '專屬業務一對一服務',
-            '開立統一發票/三聯式',
+            '開立統一發票／三聯式',
             '分期付款方案可申請',
           ],
-          target: '建設商 / 工程商 / 機構單位',
+          target: '建設商 ／ 工程商 ／ 機構單位',
         },
         {
           type: '同業合作',
           en: 'Trade Partnership',
-          desc: '歡迎室內設計師、裝潢公司、家具業者合作，共同提供客戶完整的居家解決方案。',
+          desc: '歡迎室內設計師、裝潢公司合作，共同為客戶提供日立家電的完整居家解決方案。',
           benefits: [
             '設計師專屬折扣',
             '案件介紹獎勵制度',
@@ -41,7 +41,7 @@ import Layout from '../layouts/Layout.astro';
             '樣品展示提供',
             '快速報價系統',
           ],
-          target: '室內設計師 / 裝潢公司 / 家具業',
+          target: '室內設計師 ／ 裝潢公司 ／ 家具業',
         },
         {
           type: '同業調撥',
@@ -49,12 +49,12 @@ import Layout from '../layouts/Layout.astro';
           desc: '針對同業之間的庫存調配需求，快速媒合、靈活調撥，互利互惠共同服務市場。',
           benefits: [
             '庫存即時查詢',
-            '快速出貨（24-48小時）',
+            '快速出貨（24–48小時）',
             '合理調撥價格',
             '信用交易方案',
             '長期合作優先報貨',
           ],
-          target: '家電經銷商 / 代理商 / 同業',
+          target: '家電經銷商 ／ 代理商 ／ 同業',
         },
       ].map((item, i) => (
         <div class={`p-10 border border-gray-100 ${i === 1 ? 'bg-[#0F1F3D] text-white border-[#0F1F3D]' : 'bg-white'}`}>
@@ -90,7 +90,7 @@ import Layout from '../layouts/Layout.astro';
           { step: '02', title: '專人聯繫', desc: '業務確認細節，1個工作天內回覆' },
           { step: '03', title: '報價與確認', desc: '提供詳細報價單，確認規格品項' },
           { step: '04', title: '簽約下單', desc: '合約確認，安排訂貨與交期' },
-          { step: '05', title: '交貨與安裝', desc: '依時程交貨，提供安裝服務' },
+          { step: '05', title: '交貨與安裝', desc: '依時程交貨，提供日立認證安裝服務' },
         ].map(p => (
           <div class="bg-white p-6 border border-gray-100 text-center">
             <div class="font-serif-tc text-3xl font-light text-gray-200 mb-3">{p.step}</div>
@@ -110,9 +110,9 @@ import Layout from '../layouts/Layout.astro';
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
       {[
-        { q: '大量採購最低訂購量是多少？', a: '一般品項最低5台起享批發價，具體依品牌與型號而定，歡迎來電詢問。' },
-        { q: '是否可以混合不同品牌採購？', a: '可以。我們代理多個品牌，可根據不同空間與預算需求搭配最適合的組合。' },
-        { q: '同業調撥如何確認庫存？', a: '我們有即時庫存查詢系統，合作夥伴可透過專屬帳號查詢，或直接電話確認。' },
+        { q: '大量採購最低訂購量是多少？', a: '日立冷氣一般品項最低 5 台起享批發價，具體依機型而定，歡迎來電或加 LINE 詢問。' },
+        { q: '是否可以混合不同機型採購？', a: '可以。可依不同空間坪數與需求搭配最適合的日立系列，由專人協助規劃。' },
+        { q: '同業調撥如何確認庫存？', a: '請直接來電 (02) 2974-3016 或 LINE @529rmjnz，我們將即時確認庫存與出貨時間。' },
         { q: '付款方式有哪些？', a: '可接受轉帳、支票、信用卡、分期付款。長期合作夥伴可申請月結帳期。' },
       ].map(faq => (
         <div class="border border-gray-100 p-6 bg-white">
@@ -130,7 +130,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="bg-[#0F1F3D] py-16">
     <div class="max-w-7xl mx-auto px-6 text-center">
       <h2 class="font-serif-tc text-3xl font-light text-white mb-4">立即洽談合作方案</h2>
-      <p class="text-white/50 text-sm mb-8">請填寫詢價表單，業務將於1個工作天內與您聯繫</p>
+      <p class="text-white/50 text-sm mb-8">(02) 2974-3016 ／ LINE @529rmjnz，業務將於 1 個工作天內與您聯繫</p>
       <a href="/contact" class="inline-block bg-white text-[#0F1F3D] px-8 py-3 text-sm font-medium hover:bg-gray-100 transition-colors">
         填寫詢價單
       </a>

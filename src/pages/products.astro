@@ -4,18 +4,18 @@ import Layout from '../layouts/Layout.astro';
 const categories = ['全部', '冷暖設備', '廚房電器', '洗衣設備', '空氣品質', '生活家電'];
 
 const products = [
-  { name: '變頻分離式冷氣', category: '冷暖設備', brand: 'Panasonic', model: 'CS-LJ22BA2', tag: '熱銷', energy: '一級能效' },
-  { name: '滾筒洗衣機', category: '洗衣設備', brand: 'LG', model: 'WD-S16VBD', tag: '新品', energy: '一級能效' },
-  { name: '法式四門冰箱', category: '廚房電器', brand: 'Samsung', model: 'RF65A977FSR', tag: '', energy: '一級能效' },
-  { name: '空氣清淨機', category: '空氣品質', brand: 'Dyson', model: 'HP09', tag: '推薦', energy: '' },
-  { name: '除濕機', category: '空氣品質', brand: 'National', model: 'F-Y32GX', tag: '特惠', energy: '' },
-  { name: '嵌入式洗碗機', category: '廚房電器', brand: 'Bosch', model: 'SMV6ZCX00E', tag: '', energy: '一級能效' },
-  { name: '直立式洗衣機', category: '洗衣設備', brand: 'Whirlpool', model: 'WTWA2120G', tag: '', energy: '二級能效' },
-  { name: '電熱水器', category: '生活家電', brand: '鴻茂', model: 'EH-4099TW', tag: '', energy: '' },
-  { name: '暖風乾燥機', category: '生活家電', brand: 'Panasonic', model: 'FV-30BUY3R', tag: '新品', energy: '' },
-  { name: '多功能烤箱', category: '廚房電器', brand: 'Electrolux', model: 'EOB9S31WX', tag: '', energy: '' },
-  { name: '冷暖移動空調', category: '冷暖設備', brand: 'Delonghi', model: 'PAC AN112', tag: '', energy: '' },
-  { name: '吸塵器', category: '生活家電', brand: 'Dyson', model: 'V15 Detect', tag: '推薦', energy: '' },
+  { name: '旗艦系列分離式冷氣', category: '冷暖設備', brand: '日立 HITACHI', model: 'RAS-28YSK', tag: '熱銷', energy: '一級能效' },
+  { name: '頂級系列變頻冷氣', category: '冷暖設備', brand: '日立 HITACHI', model: 'RAS-22NK', tag: '新品', energy: '一級能效' },
+  { name: '冷暖移動式空調', category: '冷暖設備', brand: '日立 HITACHI', model: 'RAM-AP28JNP', tag: '', energy: '' },
+  { name: '滾筒洗衣機', category: '洗衣設備', brand: '日立 HITACHI', model: 'BD-SG100GJ', tag: '推薦', energy: '一級能效' },
+  { name: '直立式洗衣機', category: '洗衣設備', brand: '日立 HITACHI', model: 'SF-150XBV', tag: '', energy: '二級能效' },
+  { name: '日式四門冰箱', category: '廚房電器', brand: '日立 HITACHI', model: 'R-HW540RJ', tag: '熱銷', energy: '一級能效' },
+  { name: '日式對開冰箱', category: '廚房電器', brand: '日立 HITACHI', model: 'R-SX560KJ', tag: '', energy: '一級能效' },
+  { name: '空氣清淨機', category: '空氣品質', brand: '日立 HITACHI', model: 'EP-NVG110J', tag: '推薦', energy: '' },
+  { name: '除濕機', category: '空氣品質', brand: '日立 HITACHI', model: 'RD-360FJ', tag: '特惠', energy: '' },
+  { name: '電熱水器', category: '生活家電', brand: '日立 HITACHI', model: 'ES-100AF', tag: '', energy: '' },
+  { name: '暖風乾燥機', category: '生活家電', brand: '日立 HITACHI', model: 'HBK-3000', tag: '新品', energy: '' },
+  { name: '直立式吸塵器', category: '生活家電', brand: '日立 HITACHI', model: 'CV-SE22', tag: '', energy: '' },
 ];
 ---
 
@@ -24,9 +24,9 @@ const products = [
   <!-- Page Header -->
   <section class="border-b border-gray-100 py-16 grid-bg">
     <div class="max-w-7xl mx-auto px-6">
-      <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-3">Products</p>
-      <h1 class="font-serif-tc text-4xl md:text-5xl font-light text-[#0F1F3D]">產品總覽</h1>
-      <p class="text-gray-500 mt-4 max-w-xl">精選各大品牌優質家電，原廠保固、正品保證，滿足您的各種生活需求。</p>
+      <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-3">HITACHI Products</p>
+      <h1 class="font-serif-tc text-4xl md:text-5xl font-light text-[#0F1F3D]">日立產品總覽</h1>
+      <p class="text-gray-500 mt-4 max-w-xl">日立授權經銷，台灣原廠認證正品，全系列冷暖設備、家電一站選購，含安裝、保固完整服務。</p>
     </div>
   </section>
 
@@ -82,7 +82,7 @@ const products = [
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
       <div>
         <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mb-1">需要大量採購？</h3>
-        <p class="text-sm text-gray-500">工程商、設計師、同業歡迎洽詢批發優惠與調撥服務</p>
+        <p class="text-sm text-gray-500">工程商、室內設計師、同業歡迎洽詢批發優惠與調撥服務</p>
       </div>
       <a href="/bulk-purchase" class="btn-primary shrink-0">了解合作方案</a>
     </div>
