@@ -3,7 +3,7 @@ services:
   # ── Astro 前台（靜態網站 via Nginx）──────────────────────────────
   astro:
     build:
-      context: ./homeappliance
+      context: .
       dockerfile: Dockerfile
     restart: unless-stopped
     networks:
