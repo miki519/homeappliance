@@ -1,22 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const categories = ['全部', '冷暖設備', '廚房電器', '洗衣設備', '空氣品質', '生活家電'];
+// 直接從 WordPress 後台抓產品。欄位之後在後台用 ACF 增減，這裡跟著對應即可。
+const WP_API_URL = process.env.WP_API_URL ?? 'http://wordpress';
 
-const products = [
-  { name: '旗艦系列分離式冷氣', category: '冷暖設備', brand: '日立 HITACHI', model: 'RAS-28YSK', tag: '熱銷', energy: '一級能效' },
-  { name: '頂級系列變頻冷氣', category: '冷暖設備', brand: '日立 HITACHI', model: 'RAS-22NK', tag: '新品', energy: '一級能效' },
-  { name: '冷暖移動式空調', category: '冷暖設備', brand: '日立 HITACHI', model: 'RAM-AP28JNP', tag: '', energy: '' },
-  { name: '滾筒洗衣機', category: '洗衣設備', brand: '日立 HITACHI', model: 'BD-SG100GJ', tag: '推薦', energy: '一級能效' },
-  { name: '直立式洗衣機', category: '洗衣設備', brand: '日立 HITACHI', model: 'SF-150XBV', tag: '', energy: '二級能效' },
-  { name: '日式四門冰箱', category: '廚房電器', brand: '日立 HITACHI', model: 'R-HW540RJ', tag: '熱銷', energy: '一級能效' },
-  { name: '日式對開冰箱', category: '廚房電器', brand: '日立 HITACHI', model: 'R-SX560KJ', tag: '', energy: '一級能效' },
-  { name: '空氣清淨機', category: '空氣品質', brand: '日立 HITACHI', model: 'EP-NVG110J', tag: '推薦', energy: '' },
-  { name: '除濕機', category: '空氣品質', brand: '日立 HITACHI', model: 'RD-360FJ', tag: '特惠', energy: '' },
-  { name: '電熱水器', category: '生活家電', brand: '日立 HITACHI', model: 'ES-100AF', tag: '', energy: '' },
-  { name: '暖風乾燥機', category: '生活家電', brand: '日立 HITACHI', model: 'HBK-3000', tag: '新品', energy: '' },
-  { name: '直立式吸塵器', category: '生活家電', brand: '日立 HITACHI', model: 'CV-SE22', tag: '', energy: '' },
-];
+let products: any[] = [];
+try {
+  const res = await fetch(`${WP_API_URL}/?rest_route=/wp/v2/products&per_page=100`);
+  if (res.ok) {
+    const data = await res.json();
+    products = data.map((p: any) => ({
+      name: p.title?.rendered ?? '',
+      image: p.featured_image_url || '',
+      category: p.acf?.category || '',
+      brand: p.acf?.brand || '',
+      model: p.acf?.model || '',
+      energy: p.acf?.energy || '',
+      tag: p.acf?.tag || '',
+    }));
+  } else {
+    console.error('WP products 讀取失敗:', res.status);
+  }
+} catch (e) {
+  console.error('無法連線 WordPress:', e);
+}
+
+// 分類過濾只列出實際有產品的分類（有的才出現）
+const categories = ['全部', ...new Set(products.map(p => p.category).filter(Boolean))];
 ---
 
 <Layout title="產品">
@@ -50,12 +60,16 @@ const products = [
       {products.map(p => (
         <div class="product-card bg-[#F0EDE8] border border-gray-100 card-hover group cursor-pointer" data-category={p.category}>
           <div class="aspect-square bg-[#F8F7F5] relative flex items-center justify-center overflow-hidden">
-            <div class="w-20 h-20 bg-white rounded-full shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
-              <svg width="36" height="36" fill="none" stroke="#CBD5E1" stroke-width="1.2" viewBox="0 0 24 24">
-                <rect x="2" y="3" width="20" height="14" rx="2"/>
-                <path d="M8 21h8m-4-4v4"/>
-              </svg>
-            </div>
+            {p.image ? (
+              <img src={p.image} alt={p.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            ) : (
+              <div class="w-20 h-20 bg-white rounded-full shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg width="36" height="36" fill="none" stroke="#CBD5E1" stroke-width="1.2" viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8m-4-4v4"/>
+                </svg>
+              </div>
+            )}
             {p.tag && (
               <span class="absolute top-3 left-3 text-xs bg-[#0F1F3D] text-white px-2 py-0.5 font-medium">{p.tag}</span>
             )}

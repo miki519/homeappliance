@@ -1,5 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// 撈首頁精選產品：後台「設為首頁精選」勾選的產品才出現
+const WP_API_URL = process.env.WP_API_URL ?? 'http://wordpress';
+let featured: any[] = [];
+try {
+  const res = await fetch(`${WP_API_URL}/?rest_route=/wp/v2/products&per_page=100`);
+  if (res.ok) {
+    const data = await res.json();
+    featured = data
+      .filter((p: any) => p.acf?.featured)
+      .map((p: any) => ({
+        name: p.title?.rendered ?? '',
+        image: p.featured_image_url || '',
+        category: p.acf?.category || '',
+        tag: p.acf?.tag || '',
+      }));
+  } else {
+    console.error('WP products 讀取失敗:', res.status);
+  }
+} catch (e) {
+  console.error('無法連線 WordPress:', e);
+}
 ---
 
 <Layout title="首頁">
@@ -92,19 +114,18 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          { name: '旗艦系列冷氣', category: '冷暖設備', tag: '熱銷' },
-          { name: '滾筒洗衣機', category: '洗衣設備', tag: '新品' },
-          { name: '日式四門冰箱', category: '廚房電器', tag: '' },
-          { name: '除濕機', category: '空氣品質', tag: '特惠' },
-        ].map(p => (
+        {featured.map(p => (
           <div class="bg-[#F0EDE8] group cursor-pointer card-hover border border-gray-100">
             <div class="aspect-square bg-gray-50 relative overflow-hidden flex items-center justify-center">
-              <div class="w-16 h-16 bg-gray-200/60 rounded-full flex items-center justify-center">
-                <svg width="32" height="32" fill="none" stroke="#9CA3AF" stroke-width="1.2" viewBox="0 0 24 24">
-                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
-                </svg>
-              </div>
+              {p.image ? (
+                <img src={p.image} alt={p.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+              ) : (
+                <div class="w-16 h-16 bg-gray-200/60 rounded-full flex items-center justify-center">
+                  <svg width="32" height="32" fill="none" stroke="#9CA3AF" stroke-width="1.2" viewBox="0 0 24 24">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
+                  </svg>
+                </div>
+              )}
               {p.tag && (
                 <span class="absolute top-3 left-3 text-xs bg-[#0F1F3D] text-white px-2 py-0.5">{p.tag}</span>
               )}

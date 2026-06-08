@@ -1,3 +1,11 @@
+# Stage: Local dev server (hot reload, 連本機 WordPress)
+FROM node:22-alpine AS dev
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+EXPOSE 4321
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+
 # Stage 1: Build Astro static site
 FROM node:22-alpine AS builder
 WORKDIR /app

@@ -4,9 +4,17 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: dev
     restart: unless-stopped
+    command: npm run dev -- --host 0.0.0.0
+    environment:
+      # 容器內透過 local 網路以服務名連 WordPress（內部走 80 port）
+      WP_API_URL: http://wordpress
+    volumes:
+      - ./:/app          # 掛入原始碼，存檔即熱更新
+      - /app/node_modules # 保留容器內安裝的 linux 版依賴
     ports:
-      - "3000:80"
+      - "3000:4321"
     networks:
       - local
 
@@ -24,6 +32,7 @@ services:
       WORDPRESS_TABLE_PREFIX: ${WP_TABLE_PREFIX:-wp_}
     volumes:
       - wp_data:/var/www/html
+      - ./wordpress/mu-plugins:/var/www/html/wp-content/mu-plugins # 產品 CPT（版控於 repo）
     ports:
       - "8080:80"
     networks:
