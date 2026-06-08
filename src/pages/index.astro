@@ -71,7 +71,7 @@ import Layout from '../layouts/Layout.astro';
           desc: '依空間大小、使用習慣與預算，推薦最適合的日立機型，不推銷、只推薦最合適的選擇。',
         },
       ].map(s => (
-        <div class="bg-white border border-gray-100 p-6 card-hover group">
+        <div class="bg-[#F0EDE8] border border-gray-100 p-6 card-hover group">
           <div class="text-[#1D4ED8] mb-4 group-hover:scale-110 transition-transform inline-block" set:html={s.icon} />
           <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mb-2">{s.title}</h3>
           <p class="text-sm text-gray-500 leading-relaxed">{s.desc}</p>
@@ -98,7 +98,7 @@ import Layout from '../layouts/Layout.astro';
           { name: '日式四門冰箱', category: '廚房電器', tag: '' },
           { name: '除濕機', category: '空氣品質', tag: '特惠' },
         ].map(p => (
-          <div class="bg-white group cursor-pointer card-hover border border-gray-100">
+          <div class="bg-[#F0EDE8] group cursor-pointer card-hover border border-gray-100">
             <div class="aspect-square bg-gray-50 relative overflow-hidden flex items-center justify-center">
               <div class="w-16 h-16 bg-gray-200/60 rounded-full flex items-center justify-center">
                 <svg width="32" height="32" fill="none" stroke="#9CA3AF" stroke-width="1.2" viewBox="0 0 24 24">

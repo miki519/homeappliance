@@ -57,7 +57,7 @@ import Layout from '../layouts/Layout.astro';
           target: '家電經銷商 ／ 代理商 ／ 同業',
         },
       ].map((item, i) => (
-        <div class={`p-10 border border-gray-100 ${i === 1 ? 'bg-[#0F1F3D] text-white border-[#0F1F3D]' : 'bg-white'}`}>
+        <div class={`p-10 border border-gray-100 ${i === 1 ? 'bg-[#0F1F3D] text-white border-[#0F1F3D]' : 'bg-[#F0EDE8]'}`}>
           <p class={`text-xs tracking-widest uppercase mb-2 ${i === 1 ? 'text-blue-300' : 'text-[#1D4ED8]'}`}>{item.en}</p>
           <h2 class={`font-serif-tc text-2xl font-medium mb-4 ${i === 1 ? 'text-white' : 'text-[#0F1F3D]'}`}>{item.type}</h2>
           <p class={`text-sm leading-relaxed mb-6 ${i === 1 ? 'text-white/60' : 'text-gray-500'}`}>{item.desc}</p>
@@ -92,7 +92,7 @@ import Layout from '../layouts/Layout.astro';
           { step: '04', title: '簽約下單', desc: '合約確認，安排訂貨與交期' },
           { step: '05', title: '交貨與安裝', desc: '依時程交貨，提供日立認證安裝服務' },
         ].map(p => (
-          <div class="bg-white p-6 border border-gray-100 text-center">
+          <div class="bg-[#F0EDE8] p-6 border border-gray-100 text-center">
             <div class="font-serif-tc text-3xl font-light text-gray-200 mb-3">{p.step}</div>
             <h4 class="text-sm font-semibold text-[#0F1F3D] mb-2">{p.title}</h4>
             <p class="text-xs text-gray-500 leading-relaxed">{p.desc}</p>
@@ -115,7 +115,7 @@ import Layout from '../layouts/Layout.astro';
         { q: '同業調撥如何確認庫存？', a: '請直接來電 (02) 2974-3016 或 LINE @529rmjnz，我們將即時確認庫存與出貨時間。' },
         { q: '付款方式有哪些？', a: '可接受轉帳、支票、信用卡、分期付款。長期合作夥伴可申請月結帳期。' },
       ].map(faq => (
-        <div class="border border-gray-100 p-6 bg-white">
+        <div class="border border-gray-100 p-6 bg-[#F0EDE8]">
           <h4 class="text-sm font-semibold text-[#0F1F3D] mb-2 flex gap-2">
             <span class="text-[#1D4ED8] shrink-0">Q</span>
             {faq.q}

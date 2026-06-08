@@ -36,7 +36,7 @@ import Layout from '../layouts/Layout.astro';
             { icon: '🌡️', title: '恆溫控制', desc: '日立 APP 外出寵物模式，遠端調溫不擔心' },
             { icon: '🔇', title: '靜音設計', desc: '推薦低噪音機種，不驚擾敏感動物' },
           ].map(f => (
-            <div class="bg-white p-5 border border-gray-100">
+            <div class="bg-[#F0EDE8] p-5 border border-gray-100">
               <div class="text-2xl mb-2">{f.icon}</div>
               <h4 class="text-sm font-semibold text-[#0F1F3D] mb-1">{f.title}</h4>
               <p class="text-xs text-gray-500 leading-relaxed">{f.desc}</p>
@@ -77,7 +77,7 @@ import Layout from '../layouts/Layout.astro';
             note: '特別適合：長毛犬貓、掉毛季節',
           },
         ].map(p => (
-          <div class="bg-white border border-gray-100 p-5 card-hover">
+          <div class="bg-[#F0EDE8] border border-gray-100 p-5 card-hover">
             <span class="text-xs text-[#1D4ED8] tracking-wide">{p.category}</span>
             <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mt-2 mb-4">{p.title}</h3>
             <ul class="space-y-2 mb-5">
@@ -110,7 +110,7 @@ import Layout from '../layouts/Layout.astro';
         { q: '外出時冷氣設定多少度適合？', a: '夏季建議設定 26–28°C，冬季 18–22°C。日立智慧冷氣可透過 APP 遠端調整，出門前確認寵物模式即可。' },
         { q: '洗衣機如何避免積留寵物異味？', a: '建議每次使用後保持門打開通風，每月進行一次高溫空轉清潔，並使用無香精洗衣精。如異味嚴重歡迎預約深層清洗。' },
       ].map(tip => (
-        <div class="border border-gray-100 p-6 bg-white">
+        <div class="border border-gray-100 p-6 bg-[#F0EDE8]">
           <h4 class="text-sm font-semibold text-[#0F1F3D] mb-2 flex items-start gap-2">
             <span class="text-[#1D4ED8] shrink-0">Q</span>
             {tip.q}
