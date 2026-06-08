@@ -116,3 +116,15 @@ body {
   outline: none;
 }
 .form-input:focus { border-color: var(--accent); }
+
+/* WordPress 內文（狗園簡介 / 文章）圖文排版 */
+.wp-content img { width: 100%; height: auto; margin: 1.5rem 0; }
+.wp-content figure { margin: 1.5rem 0; }
+.wp-content figure img { margin: 0; }
+.wp-content figcaption { font-size: 0.8rem; color: var(--mid-gray); text-align: center; margin-top: 0.5rem; }
+.wp-content p { margin-bottom: 1rem; line-height: 1.8; }
+.wp-content h2 { font-family: 'Noto Serif TC', serif; font-size: 1.5rem; color: var(--navy); margin: 2rem 0 0.75rem; }
+.wp-content h3 { font-family: 'Noto Serif TC', serif; font-size: 1.25rem; color: var(--navy); margin: 1.5rem 0 0.5rem; }
+.wp-content a { color: var(--accent); text-decoration: underline; }
+.wp-content ul, .wp-content ol { margin: 1rem 0; padding-left: 1.5rem; list-style: revert; }
+.wp-content li { margin-bottom: 0.5rem; }

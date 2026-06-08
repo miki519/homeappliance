@@ -1,137 +1,83 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const WP_API_URL = process.env.WP_API_URL ?? 'http://wordpress';
+
+// 頂部簡介：WP 頁面 dog-park-intro（後台用編輯器自由插入圖文）
+let intro: { title: string; content: string } | null = null;
+// 狗園文章列表：分類「狗園」= category 3
+let posts: any[] = [];
+try {
+  // 用分類 slug 查 id（避免寫死 id，換環境才穩）
+  const catRes = await fetch(`${WP_API_URL}/?rest_route=/wp/v2/categories&slug=dog-park`);
+  const cats = catRes.ok ? await catRes.json() : [];
+  const catId = cats.length ? cats[0].id : 0;
+  const [introRes, postsRes] = await Promise.all([
+    fetch(`${WP_API_URL}/?rest_route=/wp/v2/pages&slug=dog-park-intro`),
+    fetch(`${WP_API_URL}/?rest_route=/wp/v2/posts&categories=${catId}&per_page=100`),
+  ]);
+  if (introRes.ok) {
+    const arr = await introRes.json();
+    if (arr.length) intro = { title: arr[0].title.rendered, content: arr[0].content.rendered };
+  }
+  if (postsRes.ok) {
+    const data = await postsRes.json();
+    posts = data.map((p: any) => ({
+      id: p.id,
+      title: p.title?.rendered ?? '',
+      excerpt: (p.excerpt?.rendered ?? '').replace(/<[^>]+>/g, '').replace(/\[…\]|\[&hellip;\]/g, '').trim(),
+      image: p.featured_image_url || '',
+      date: new Date(p.date).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' }),
+    }));
+  }
+} catch (e) {
+  console.error('無法連線 WordPress:', e);
+}
 ---
 
-<Layout title="動物友善" description="大台北日昇家電提供動物友善的家電清潔保養服務，無毒材料、低噪音推薦機種，讓毛孩也住得舒適安全。">
+<Layout title="動物友善 · 狗園日誌" description="大台北日昇狗園日誌——記錄園區生活、活動與毛孩們的日常照片。">
 
-  <!-- Page Header -->
+  <!-- 頁首 -->
   <section class="border-b border-gray-100 py-10 grid-bg">
     <div class="max-w-7xl mx-auto px-6">
-      <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-3">Animal Friendly</p>
-      <h1 class="font-serif-tc text-4xl md:text-5xl font-light text-[#0F1F3D]">動物友善家電</h1>
-      <p class="text-gray-500 mt-4 max-w-xl">為您的毛孩打造安全、舒適、健康的生活環境。我們提供專為寵物家庭設計的家電選購與保養服務建議。</p>
+      <p class="text-xs tracking-widest text-[#1D4ED8] uppercase mb-3">Dog Park</p>
+      <h1 class="font-serif-tc text-4xl md:text-5xl font-light text-[#0F1F3D]">動物友善 · 狗園日誌</h1>
     </div>
   </section>
 
-  <!-- Hero Message -->
-  <section class="max-w-7xl mx-auto px-6 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-      <div>
-        <span class="section-line"></span>
-        <h2 class="font-serif-tc text-3xl font-light text-[#0F1F3D] mb-5">
-          毛孩也是家人<br />給牠們最好的環境
-        </h2>
-        <p class="text-gray-500 leading-relaxed mb-6">
-          許多家電在設計上並未考慮到家中有寵物的情境——普通清潔劑的氣味對貓咪有害、空調過濾網積聚毛髮影響效能、洗衣機可能積留異味……
-        </p>
-        <p class="text-gray-500 leading-relaxed">
-          日昇家電的動物友善服務，從選品、安裝到保養，全程考量您與毛孩的共同需求。我們的清洗保養一律使用動物安全認證材料，讓家不只對人舒適，對寵物也安全。
-        </p>
-      </div>
-      <div class="bg-[#F8F7F5] p-6 border border-gray-100">
-        <div class="grid grid-cols-2 gap-6">
-          {[
-            { icon: '🐾', title: '無毒保養', desc: '動物安全認證清潔保養材料，貓犬皆宜' },
-            { icon: '🌬️', title: '空氣淨化', desc: '高效除毛、除臭過濾，推薦日立專用濾網' },
-            { icon: '🌡️', title: '恆溫控制', desc: '日立 APP 外出寵物模式，遠端調溫不擔心' },
-            { icon: '🔇', title: '靜音設計', desc: '推薦低噪音機種，不驚擾敏感動物' },
-          ].map(f => (
-            <div class="bg-[#F0EDE8] p-5 border border-gray-100">
-              <div class="text-2xl mb-2">{f.icon}</div>
-              <h4 class="text-sm font-semibold text-[#0F1F3D] mb-1">{f.title}</h4>
-              <p class="text-xs text-gray-500 leading-relaxed">{f.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- 狗園簡介（後台可編輯，含圖文展示） -->
+  {intro && (
+    <section class="max-w-3xl mx-auto px-6 py-12">
+      <h2 class="font-serif-tc text-2xl md:text-3xl font-light text-[#0F1F3D] mb-6">{intro.title}</h2>
+      <div class="wp-content text-gray-600 leading-relaxed" set:html={intro.content} />
+    </section>
+  )}
 
-  <!-- Recommended Products -->
-  <section class="bg-[#F8F7F5] py-12">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="mb-7">
-        <span class="section-line"></span>
-        <h2 class="font-serif-tc text-3xl font-light text-[#0F1F3D]">推薦日立設備</h2>
-        <p class="text-gray-500 text-sm mt-2">特別適合有毛孩的家庭</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {[
-          {
-            category: '空氣淨化',
-            title: '日立 HEPA 空氣清淨機',
-            points: ['H13等級HEPA過濾', '寵物毛髮專用濾網', '活性碳除臭層', '低噪音靜音運行'],
-            note: '特別適合：貓犬飼主、有過敏成員的家庭',
-          },
-          {
-            category: '冷暖設備',
-            title: '日立寵物模式智慧冷氣',
-            points: ['APP 遠端溫度控制', '外出寵物模式一鍵設定', '防止急速溫差', '防毛過濾網設計'],
-            note: '特別適合：需要外出工作的毛孩家長',
-          },
-          {
-            category: '清潔設備',
-            title: '日立吸塵器寵物版',
-            points: ['防纏繞毛髮設計', '大容量集塵桶', '寵物友善吸頭', '靜音馬達設計'],
-            note: '特別適合：長毛犬貓、掉毛季節',
-          },
-        ].map(p => (
-          <div class="bg-[#F0EDE8] border border-gray-100 p-5 card-hover">
-            <span class="text-xs text-[#1D4ED8] tracking-wide">{p.category}</span>
-            <h3 class="font-serif-tc text-xl font-medium text-[#0F1F3D] mt-2 mb-4">{p.title}</h3>
-            <ul class="space-y-2 mb-5">
-              {p.points.map(pt => (
-                <li class="flex items-center gap-2 text-sm text-gray-500">
-                  <span class="w-1.5 h-1.5 bg-[#1D4ED8] rounded-full shrink-0"></span>
-                  {pt}
-                </li>
-              ))}
-            </ul>
-            <div class="bg-blue-50 text-blue-700 text-xs p-3 rounded-sm">
-              {p.note}
+  <!-- 文章列表 -->
+  <section class="max-w-7xl mx-auto px-6 pb-16">
+    <h2 class="font-serif-tc text-2xl font-light text-[#0F1F3D] mb-6">最新文章</h2>
+    {posts.length === 0 ? (
+      <p class="text-gray-400">目前還沒有文章——請到後台「文章」新增，並歸類到「狗園」分類。</p>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map(p => (
+          <a href={`/animal-friendly/${p.id}`} class="bg-[#F0EDE8] border border-gray-100 card-hover group overflow-hidden block">
+            <div class="aspect-[4/3] bg-[#F8F7F5] overflow-hidden">
+              {p.image ? (
+                <img src={p.image} alt={p.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+              ) : (
+                <div class="w-full h-full flex items-center justify-center text-3xl text-gray-300">🐾</div>
+              )}
             </div>
-          </div>
+            <div class="p-5">
+              <p class="text-xs text-gray-400 mb-2">{p.date}</p>
+              <h3 class="font-serif-tc text-lg font-medium text-[#0F1F3D] mb-2 group-hover:text-[#1D4ED8] transition-colors">{p.title}</h3>
+              <p class="text-sm text-gray-500 leading-relaxed line-clamp-2">{p.excerpt}</p>
+            </div>
+          </a>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- Tips Section -->
-  <section class="max-w-7xl mx-auto px-6 py-12">
-    <div class="mb-10">
-      <span class="section-line"></span>
-      <h2 class="font-serif-tc text-3xl font-light text-[#0F1F3D]">飼主小提醒</h2>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      {[
-        { q: '空調過濾網多久清洗一次？', a: '有毛孩的家庭建議每 2 週清洗一次，一般家庭每月一次即可。毛髮積聚會降低冷暖效率並增加異味，建議交給我們定期保養。' },
-        { q: '哪些清潔劑對貓咪有害？', a: '含苯酚、茶樹精油的清潔劑對貓咪有毒。日昇的冷氣保養服務一律使用動物安全認證材料，請放心。' },
-        { q: '外出時冷氣設定多少度適合？', a: '夏季建議設定 26–28°C，冬季 18–22°C。日立智慧冷氣可透過 APP 遠端調整，出門前確認寵物模式即可。' },
-        { q: '洗衣機如何避免積留寵物異味？', a: '建議每次使用後保持門打開通風，每月進行一次高溫空轉清潔，並使用無香精洗衣精。如異味嚴重歡迎預約深層清洗。' },
-      ].map(tip => (
-        <div class="border border-gray-100 p-6 bg-[#F0EDE8]">
-          <h4 class="text-sm font-semibold text-[#0F1F3D] mb-2 flex items-start gap-2">
-            <span class="text-[#1D4ED8] shrink-0">Q</span>
-            {tip.q}
-          </h4>
-          <p class="text-sm text-gray-500 leading-relaxed pl-5">{tip.a}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="bg-[#0F1F3D] py-14">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div>
-        <h3 class="font-serif-tc text-xl font-medium text-white mb-1">想為您的毛孩打造最棒的環境？</h3>
-        <p class="text-white/50 text-sm">預約動物友善家電諮詢，(02) 2974-3016 ／ LINE @529rmjnz</p>
-      </div>
-      <a href="/contact" class="inline-block bg-white text-[#0F1F3D] px-6 py-3 text-sm font-medium hover:bg-gray-100 transition-colors shrink-0">
-        立即預約諮詢
-      </a>
-    </div>
+    )}
   </section>
 
 </Layout>

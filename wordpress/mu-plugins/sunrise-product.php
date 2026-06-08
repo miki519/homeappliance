@@ -27,7 +27,7 @@ add_action('init', function () {
 
 // 讓 REST 直接回傳特色圖片網址，前台一次取得不用二次查詢
 add_action('rest_api_init', function () {
-    register_rest_field('product', 'featured_image_url', [
+    register_rest_field(['product', 'post'], 'featured_image_url', [
         'get_callback' => function ($post) {
             $thumb_id = get_post_thumbnail_id($post['id']);
             if (!$thumb_id) return '';

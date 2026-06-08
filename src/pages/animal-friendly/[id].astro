@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 預先產生每篇狗園文章的內頁（build/dev 時抓取）
+export async function getStaticPaths() {
+  const base = process.env.WP_API_URL ?? 'http://wordpress';
+  let posts: any[] = [];
+  try {
+    const catRes = await fetch(`${base}/?rest_route=/wp/v2/categories&slug=dog-park`);
+    const cats = catRes.ok ? await catRes.json() : [];
+    const catId = cats.length ? cats[0].id : 0;
+    const res = await fetch(`${base}/?rest_route=/wp/v2/posts&categories=${catId}&per_page=100`);
+    if (res.ok) posts = await res.json();
+  } catch (e) {
+    console.error('無法連線 WordPress:', e);
+  }
+  return posts.map((p: any) => ({
+    params: { id: String(p.id) },
+    props: {
+      title: p.title?.rendered ?? '',
+      content: p.content?.rendered ?? '',
+      image: p.featured_image_url || '',
+      date: new Date(p.date).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' }),
+    },
+  }));
+}
+
+const { title, content, image, date } = Astro.props;
+---
+
+<Layout title={title}>
+  <article class="max-w-3xl mx-auto px-6 py-12">
+    <a href="/animal-friendly" class="text-sm text-[#1D4ED8] hover:underline">← 返回狗園日誌</a>
+    <p class="text-xs text-gray-400 mt-6 mb-2">{date}</p>
+    <h1 class="font-serif-tc text-3xl md:text-4xl font-light text-[#0F1F3D] mb-6">{title}</h1>
+    {image && <img src={image} alt={title} class="w-full mb-8" />}
+    <div class="wp-content text-gray-600 leading-relaxed" set:html={content} />
+  </article>
+</Layout>
