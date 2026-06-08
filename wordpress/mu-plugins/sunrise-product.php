@@ -35,3 +35,10 @@ add_action('rest_api_init', function () {
         },
     ]);
 });
+
+// ACF Local JSON：欄位群組自動存成 JSON 並版控，換環境自動同步
+add_filter('acf/settings/save_json', fn () => __DIR__ . '/acf-json');
+add_filter('acf/settings/load_json', function ($paths) {
+    $paths[] = __DIR__ . '/acf-json';
+    return $paths;
+});
