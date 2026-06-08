@@ -27,7 +27,7 @@ try {
 <Layout title="首頁">
 
   <!-- Hero Section -->
-  <section class="relative min-h-[75vh] flex items-center grid-bg overflow-hidden">
+  <section class="relative min-h-[75vh] flex flex-col md:flex-row justify-center items-center grid-bg overflow-hidden">
     <div class="absolute top-20 right-16 w-72 h-72 bg-blue-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-6 py-12 w-full">
@@ -49,7 +49,7 @@ try {
     </div>
 
     <!-- Stats bar -->
-    <div class="absolute bottom-0 left-0 right-0 border-t border-gray-100 bg-white/80 backdrop-blur-sm">
+    <div class="relative w-full mt-10 border-t border-gray-100 bg-white/80 backdrop-blur-sm md:absolute md:bottom-0 md:left-0 md:right-0 md:mt-0">
       <div class="max-w-7xl mx-auto px-6 py-3 grid grid-cols-3 gap-6 text-center">
         {[
           { num: '30+', label: '年在地經驗' },
