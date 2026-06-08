@@ -1,62 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const cases = [
-  {
-    id: '2024-001',
-    title: '三重新成屋全室冷氣配置',
-    type: '住宅',
-    size: '45坪',
-    items: ['日立冷氣×5台', '分離式安裝', '配管施工'],
-    desc: '三重新成屋客廳、主臥、次臥、書房完整配置日立變頻冷氣，統一施工降低費用，完工一次驗收。',
-    year: '2024',
-  },
-  {
-    id: '2024-002',
-    title: '新北民宿全館空調更新',
-    type: '商業',
-    size: '18間客房',
-    items: ['日立靜音型冷氣', '舊機回收', '全館施工'],
-    desc: '協助新北民宿業者全館汰換舊冷氣，選用日立靜音型機種，提升住客舒適度並大幅降低電費。',
-    year: '2024',
-  },
-  {
-    id: '2023-003',
-    title: '三重社區集體換機方案',
-    type: '集合住宅',
-    size: '85戶',
-    items: ['冷氣批量換新', '舊機環保回收', '安裝服務全包'],
-    desc: '與社區管委會合作辦理集體換機，統一採購享最優惠折扣，並完成所有舊機回收作業。',
-    year: '2023',
-  },
-  {
-    id: '2023-004',
-    title: '辦公大樓分層冷氣補充',
-    type: '商辦',
-    size: '12層',
-    items: ['日立分離式補充機', '電路容量評估', '配管整合'],
-    desc: '針對大樓中央空調不足區域規劃日立分離式補充機，整合既有配電，統一施工降低對辦公的干擾。',
-    year: '2023',
-  },
-  {
-    id: '2023-005',
-    title: '寵物友善旅宿空氣設備',
-    type: '商業',
-    size: '10間',
-    items: ['日立空氣清淨機', '除濕設備', '動物友善清洗'],
-    desc: '專為寵物友善旅宿規劃，選用日立高效空氣清淨機搭配動物友善清潔保養，維持優質住宿環境。',
-    year: '2023',
-  },
-  {
-    id: '2022-006',
-    title: '新北餐廳廚電整體規劃',
-    type: '餐飲',
-    size: '60坪',
-    items: ['商用冰箱設備', '廚電安裝', '電路評估'],
-    desc: '協助新開業餐廳進行廚房電器規劃，從設備選型、配電評估到安裝調試全程包辦。',
-    year: '2022',
-  },
-];
+const WP_API_URL = process.env.WP_API_URL ?? 'http://wordpress';
+
+// 成功案例改由 WordPress「成功案例」CPT 提供
+let cases: any[] = [];
+try {
+  const res = await fetch(`${WP_API_URL}/?rest_route=/wp/v2/cases&per_page=100`);
+  if (res.ok) {
+    const data = await res.json();
+    cases = data.map((c: any) => ({
+      id: c.acf?.case_no || '',
+      title: c.title?.rendered ?? '',
+      type: c.acf?.type || '',
+      size: c.acf?.size || '',
+      items: (c.acf?.items || '').split('\n').map((s: string) => s.trim()).filter(Boolean),
+      desc: c.acf?.desc || '',
+      year: c.acf?.year || '',
+      image: c.featured_image_url || '',
+    }));
+  } else {
+    console.error('WP cases 讀取失敗:', res.status);
+  }
+} catch (e) {
+  console.error('無法連線 WordPress:', e);
+}
 ---
 
 <Layout title="成功案例">
@@ -94,12 +62,16 @@ const cases = [
         <div class="bg-[#F0EDE8] border border-gray-100 card-hover group overflow-hidden">
           <!-- Image placeholder -->
           <div class="h-48 bg-[#F8F7F5] relative flex items-center justify-center overflow-hidden">
-            <div class="w-16 h-16 bg-white rounded-full shadow flex items-center justify-center group-hover:scale-110 transition-transform">
-              <svg width="28" height="28" fill="none" stroke="#CBD5E1" stroke-width="1.2" viewBox="0 0 24 24">
-                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
-              </svg>
-            </div>
+            {c.image ? (
+              <img src={c.image} alt={c.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            ) : (
+              <div class="w-16 h-16 bg-white rounded-full shadow flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg width="28" height="28" fill="none" stroke="#CBD5E1" stroke-width="1.2" viewBox="0 0 24 24">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+            )}
             <div class="absolute top-3 left-3 flex gap-2">
               <span class="text-xs bg-[#0F1F3D] text-white px-2 py-0.5">{c.type}</span>
               <span class="text-xs bg-[#F0EDE8] text-gray-500 border border-gray-100 px-2 py-0.5">{c.year}</span>
